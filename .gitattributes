@@ -1,0 +1,15 @@
+* text=auto
+*.sv text eol=lf
+*.S text eol=lf
+*.s text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.vcd text eol=lf
+*.png binary
+*.jpg binary
+*.vcd linguist-generated
+*.circ linguist-detectable=false
+**/evidence/** linguist-generated

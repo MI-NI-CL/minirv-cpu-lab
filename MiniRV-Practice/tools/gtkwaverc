@@ -1,0 +1,7 @@
+splash_disable on
+hide_sst off
+use_pango_fonts yes
+use_nonprop_fonts yes
+use_big_fonts yes
+initial_window_x 1200
+initial_window_y 620

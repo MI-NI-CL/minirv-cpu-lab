@@ -1,0 +1,6 @@
+/vendor/
+/build/
+/bin/
+__pycache__/
+*.pyc
+*.zip

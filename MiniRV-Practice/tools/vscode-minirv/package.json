@@ -1,0 +1,42 @@
+{
+  "name": "minirv-uart-practice",
+  "publisher": "local-minirv",
+  "displayName": "MiniRV 串口练习",
+  "version": "1.1.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "minirvPractice.runUart",
+        "title": "运行 MiniRV 串口程序",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "minirvPractice.runUart",
+          "group": "navigation@0",
+          "when": "resourcePath =~ /MiniRV-Practice[\\\\/]VSCode[\\\\/].*\\.s$/i"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "minirvPractice.runUart",
+          "when": "resourcePath =~ /MiniRV-Practice[\\\\/]VSCode[\\\\/].*\\.s$/i"
+        }
+      ]
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  }
+}

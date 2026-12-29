@@ -1,0 +1,71 @@
+{
+  "rv32im_cases": 47,
+  "programs": [
+    "cpu-add-longlong",
+    "cpu-add",
+    "cpu-bit",
+    "cpu-bubble-sort",
+    "cpu-crc32",
+    "cpu-div",
+    "cpu-dummy",
+    "cpu-fact",
+    "cpu-fib",
+    "cpu-goldbach",
+    "cpu-hello-str",
+    "cpu-if-else",
+    "cpu-leap-year",
+    "cpu-load-store",
+    "cpu-matrix-mul",
+    "cpu-max",
+    "cpu-mersenne",
+    "cpu-min3",
+    "cpu-mov-c",
+    "cpu-movsx",
+    "cpu-mul-longlong",
+    "cpu-narcissistic",
+    "cpu-pascal",
+    "cpu-prime",
+    "cpu-quick-sort",
+    "cpu-recursion",
+    "cpu-select-sort",
+    "cpu-shift",
+    "cpu-string",
+    "cpu-sub-longlong",
+    "cpu-sum",
+    "cpu-switch",
+    "cpu-to-lower-case",
+    "cpu-unalign",
+    "cpu-wanshu",
+    "cpu-wrong",
+    "rv32im",
+    "io",
+    "untaken-branch",
+    "illegal",
+    "bad-fetch",
+    "bad-load",
+    "bad-store",
+    "unaligned-load",
+    "unaligned-store",
+    "unaligned-jump",
+    "ecall"
+  ],
+  "replay": {
+    "frames": 70,
+    "key_events": 4,
+    "uart_sha256": "fab77399b6bf4e9ad5e3c3ca6f19ba5d6caeba361c77d1670c50b731a829b2ac"
+  },
+  "speed": {
+    "rtl": {
+      "frames": 120,
+      "seconds": 18.176945199957117,
+      "frames_per_second": 6.601769366630599,
+      "retired": 205035373
+    },
+    "interpreter": {
+      "frames": 120,
+      "seconds": 1.9403631000313908,
+      "frames_per_second": 61.84409505522893,
+      "retired": 352278619
+    }
+  }
+}

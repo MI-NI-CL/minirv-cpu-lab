@@ -1,0 +1,23 @@
+[PASS] Verified private desktop window / launch
+SDL video: windows
+[PASS] 01 initial mux
+[PASS] 01 physical switch SW0 selects X3
+[PASS] NVBoard frame captured
+[PASS] 02 highest priority and seven-segment 3
+[PASS] NVBoard frame captured
+[PASS] 03 signed overflow 7+1
+[PASS] NVBoard frame captured
+[PASS] 06 C loads 81 and advances LFSR
+[PASS] 06 short click advances once
+[PASS] 06 independent arithmetic barrel
+[PASS] NVBoard frame captured
+[PASS] 07 overlapping five ones
+[PASS] 07 NVBoard make + repeat via PS/2
+[PASS] NVBoard frame captured
+[PASS] 07 F0 break blanks four digits
+[PASS] 07 Shift and mouse keycap
+[PASS] 07 modifier released
+[PASS] board reset
+[PASS] keyboard example sends real PS/2 make
+[PASS] keyboard example auto release
+[PASS] Verified private desktop window / smoke

@@ -1,0 +1,11 @@
+[PASS] lab01 mux (1024 vectors)
+[PASS] lab02 encoder / decoder / Gray (512 vectors)
+[PASS] lab03 signed ALU / flags (2048 vectors)
+[PASS] lab06 barrel (8192 vectors)
+[PASS] lab06 shift / serial / hold (4096 vectors)
+[PASS] lab06 LFSR period / seed / step / reset (261 vectors)
+[PASS] lab07 Moore FSM / overlapping runs / synchronous reset (2561 vectors)
+[PASS] lab07 PS/2 characters / typematic / release / Shift (418 vectors)
+[PASS] lab07 PS/2 modifiers / extended / counter wrap (519 vectors)
+[PASS] lab07 PS/2 start / parity / stop / timeout recovery (17 vectors)
+[PASS] total 19648 vectors

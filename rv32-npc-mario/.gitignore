@@ -1,0 +1,12 @@
+/bin/
+/build/
+/tests/images/
+__pycache__/
+*.pyc
+*.nes
+*.npcs
+*.rom
+*.serial
+*.sav
+*.vcd
+!evidence/minirv.vcd

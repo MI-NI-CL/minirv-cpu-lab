@@ -1,0 +1,6 @@
+/out/
+/VSCode/out/
+/tools/vscode-minirv/*.node
+/tools/vscode-minirv/*.vsix
+__pycache__/
+!samples/*.vcd

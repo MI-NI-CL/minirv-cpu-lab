@@ -1,0 +1,18 @@
+{
+  "reason": "frame_limit",
+  "mode": "minirv",
+  "dedicated_minirv": true,
+  "resumed": false,
+  "cycles": 1872916661,
+  "retired": 1872916661,
+  "pc": 2147578080,
+  "instruction": 15180835,
+  "cause": -1,
+  "a0": 10,
+  "uart_bytes": 175345,
+  "clock_reads": 214,
+  "key_events": 0,
+  "video_frames": 0,
+  "pixel_writes": 0,
+  "frames": 22
+}
