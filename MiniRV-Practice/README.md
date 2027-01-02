@@ -1,6 +1,6 @@
 # MiniRV 单步观察与串口实验
 
-通过两个程序观察单周期 CPU。第一个程序累加 1 至 10，查看寄存器在什么时刻写回 55。第二个程序将同一个字节写到两个地址，对比内存和串口的行为。仿真串口无需 USB 转接线或 COM 端口。
+[累加程序](../rv32-npc-mario/tests/minirv.S)用于观察寄存器写回和字节写掩码。[串口程序](send.S)将同一字节写到两个不同地址，用于验证仿真板的地址译码。两个实验均使用 MiniRV RTL 仿真，无需物理串口。
 
 ## 直接查看波形
 
@@ -20,7 +20,9 @@ python tools/practice.py uart --sample
 python tools/practice.py ram --sample
 ```
 
-### 观察 235 ns 时的写回
+### 寄存器写回
+
+![235 ns 上升沿写回 55](sum.svg)
 
 在左侧选择 `TOP`，依次选中 `clk`、`a0[31:0]` 并点击 **Append**。展开 `TOP → minirv_core`，以相同方式添加 `operand1`、`operand2` 和 `sum`。选中数据行，右键选择 **Data Format → Decimal**，在波形区放大 224 到 246 ns。
 
@@ -33,7 +35,22 @@ python tools/practice.py ram --sample
 
 235 ns 时，x10 采样上升沿前的 55。寄存器更新后，输入仍是旧指令，组合逻辑短暂算出 65。240 ns 时，仿真器送入给 x6 加 1 的新指令，结果变成 11，x10 保持 55。可对照 [求和程序](../rv32-npc-mario/tests/minirv.S) 和 [寄存器堆](../rv32-npc-mario/rtl/rv32_regfile.sv)。
 
-### 比较串口和内存
+### 字节写掩码
+
+在 `sum.vcd` 中定位 250–300 ns，添加 `data_write`、`data_addr`、`data_wmask`、`data_wdata`、`data_read` 和 `data_rdata`。地址和数据用十六进制显示，掩码用二进制显示。
+
+![依次执行 SW、SB、LBU 和 LW 的总线波形](byte-mask.png)
+
+| 有效上升沿 | 指令 | 观察结果 |
+| --- | --- | --- |
+| 255 ns | `sw a0, 0(t0)` | 地址 `0x800000A0`，掩码 `1111`，写入整字 `0x00000037` |
+| 275 ns | `sb a1, 1(t0)` | 地址 `0x800000A1`，掩码 `0010`，只修改第二个字节 |
+| 285 ns | `lbu a2, 1(t0)` | 读取第二个字节，零扩展后得到 `0x000000FF` |
+| 295 ns | `lw a0, 0(t0)` | 读回整字 `0x0000FF37`，最低字节仍为 `0x37` |
+
+270 ns 时，`SB` 已将写数据左移 8 位，数据总线为 `0xFFFFFF00`。275 ns 提交时只有掩码对应的字节有效。280 ns 开始的读操作可在总线上观察到更新后的整字。[字节选择与数据对齐逻辑](../rv32-npc-mario/rtl/minirv_core.sv)
+
+### 串口与内存地址译码
 
 [send.S](send.S) 的前三条指令如下。
 
@@ -44,6 +61,8 @@ sb   x10, 0(x15)
 ```
 
 第一行把 O 的 ASCII 编码 79 存进 x10。第二行将立即数左移 12 位，得到串口地址 `0x10000000`。第三行将 x10 的低八位写到这个地址。将第二行的 `0x10000` 改为 `0x80001` 后，目的地址变成普通内存 `0x80001000`。末尾两条指令将返回值清零并通过 `ebreak` 结束仿真。
+
+![SB 访问串口与内存的地址译码](store-byte.png)
 
 在 `TOP` 里添加 `clk`、`data_write`、`data_addr`、`data_wdata`、`data_wmask`、`commit`，将掩码设置为二进制。两次在 35 ns 均有写使能和提交信号，字节掩码均为 `0001`。由 [仿真板](../rv32-npc-mario/sim/board.cpp) 根据地址分发写请求。
 

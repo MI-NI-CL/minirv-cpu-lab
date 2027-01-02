@@ -1,14 +1,14 @@
-# 55 − 10 要几拍？
+# MiniRV 与 RV32IM 的减法指令周期对比
 
-同一段 [calc.S](calc.S) 在三种配置下都把 `45` 写进 `x10`。下面的数字来自项目中的两个单周期 RTL 模型，只计 `before_sub` 到 `after_sub` 之间的指令。初始的三条指令、末尾核对结果的 `ADDI` 和 `EBREAK` 另算。
+[calc.S](calc.S) 在三种配置下计算 55 − 10，均将 45 写入 `x10`。运算区间从 `before_sub` 到 `after_sub`。完整程序还包含 3 条准备指令、1 条校验结果的 `ADDI` 和 1 条退出指令 `EBREAK`。
 
-| 条件 | 实际执行 | 运算用时 | 含准备和退出 | 原始波形 |
+| 条件 | 实际执行 | 减法运算（时钟周期） | 完整程序（时钟周期） | 原始波形 |
 | --- | --- | ---: | ---: | --- |
-| 两个寄存器，MiniRV | 课程工具展开 `SUB` | 24 拍 | 29 拍 | [COURSE.vcd](samples/COURSE.vcd) |
-| 两个寄存器，RV32IM | `sub x10,x11,x12` | 1 拍 | 6 拍 | [HARDWARE.vcd](samples/HARDWARE.vcd) |
-| 编译时已知减数为 10，MiniRV | `addi x10,x11,-10` | 1 拍 | 6 拍 | [CONST.vcd](samples/CONST.vcd) |
+| 两个寄存器，MiniRV | 课程工具展开 `SUB` | 24 | 29 | [COURSE.vcd](samples/COURSE.vcd) |
+| 两个寄存器，RV32IM | `sub x10,x11,x12` | 1 | 6 | [HARDWARE.vcd](samples/HARDWARE.vcd) |
+| 编译时已知减数为 10，MiniRV | `addi x10,x11,-10` | 1 | 6 | [CONST.vcd](samples/CONST.vcd) |
 
-## 为什么会有 24 拍
+## MiniRV 寄存器减法的 24 个时钟周期
 
 MiniRV 只有八种基础指令。课程[汇编宏](https://github.com/NJU-ProjectN/abstract-machine/blob/9bc0a93c52c928a6de970f39a507be94cfb63a9f/tools/minirv/inst-replace.h)用 `A + (~B) + 1` 算出差。这里的 `not` 也是宏。
 
@@ -19,13 +19,15 @@ MiniRV 只有八种基础指令。课程[汇编宏](https://github.com/NJU-Proje
 
 打开第一份波形，找到 `a0`（即 `x10`），按十进制显示。265 ns 写入 44，275 ns 写入 45，285 ns 验证通过后清零。另两份波形在 45 ns 写入 45。
 
-在[四位加减法器](../../nvboard-labs/rtl/lab03.sv)里，控制线 `sub` 同时接到 B 输入的异或门和加法器最低位进位。这个电路解释了如何把取反、加一放在同一个周期里。[RV32IM 的 ALU](../../rv32-npc-mario/rtl/rv32_alu.sv) 用 `a - b` 描述减法，门级结构由综合工具决定。`SUB` 属于基本整数指令集，M 扩展提供乘除法。
+在[四位加减法器](../../nvboard-labs/rtl/lab03.sv)里，控制线 `sub` 同时接到 B 输入的异或门和加法器最低位进位。该数据通路在同一个时钟周期内完成按位取反和加一。[RV32IM 的 ALU](../../rv32-npc-mario/rtl/rv32_alu.sv) 用 `a - b` 描述减法，门级结构由综合工具决定。`SUB` 属于基本整数指令集，M 扩展提供乘除法。
 
-## 用自己的仿真器复测
+## 本地复测
 
-先按 [CPU 构建说明](../../rv32-npc-mario/README.md) 跑完 `host` 和 `--rebuild --course`，准备好两个仿真器、交叉工具链及查找表。从仓库根目录执行下列命令。
+按 [CPU 构建说明](../../rv32-npc-mario/README.md) 配置工具链，在仓库根目录执行以下命令。前两条命令生成两个仿真器和课程宏所需的查找表。
 
 ```sh
+python rv32-npc-mario/tools/build.py host --jobs 4
+python rv32-npc-mario/tools/verify.py --rebuild --course
 python examples/subtract/measure.py
 ```
 

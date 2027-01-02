@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450" role="img" aria-labelledby="title desc">
+  <title id="title">MiniRV · ADD x10, x10, x6</title>
+  <desc id="desc">取自 MiniRV-Practice/samples/sum.vcd 的 220 到 250 ns 波形。235 ns 上升沿将 45 加 10 的结果 55 写回 x10。sum 随后短暂变为 65，x10 保持 55。</desc>
+  <rect x="1" y="1" width="1118" height="448" rx="16" fill="#fafaf8" stroke="#d4d9d9" stroke-width="2"/>
+  <g font-family="ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace">
+  <path d="M38 47 h12 v-20 h19 v20 h21" fill="none" stroke="#ee6528" stroke-width="4" stroke-linejoin="round"/>
+  <text x="110" y="46" text-anchor="start" font-size="27" font-weight="700" fill="#172b39">MiniRV</text>
+  <text x="229" y="46" text-anchor="start" font-size="22" font-weight="500" fill="#546877">/  sum.vcd</text>
+  <text x="1076" y="46" text-anchor="end" font-size="24" font-weight="600" fill="#172b39">ADD x10, x10, x6</text>
+  <path d="M0 72 L1120 72" fill="none" stroke="#d5dddd" stroke-width="1.6" />
+  <rect x="494" y="126" width="290" height="293" fill="#fff1df"/>
+  <path d="M204 126 L204 419" fill="none" stroke="#cbd5d9" stroke-width="1.4" />
+  <text x="204" y="110" text-anchor="middle" font-size="22" font-weight="500" fill="#546877">220</text>
+  <path d="M349 126 L349 419" fill="none" stroke="#cbd5d9" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <text x="349" y="110" text-anchor="middle" font-size="22" font-weight="500" fill="#546877">225</text>
+  <path d="M494 126 L494 419" fill="none" stroke="#cbd5d9" stroke-width="1.4" />
+  <text x="494" y="110" text-anchor="middle" font-size="22" font-weight="500" fill="#546877">230</text>
+  <rect x="598" y="87" width="82" height="32" rx="6" fill="#c4450b"/>
+  <text x="639" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="white">235</text>
+  <path d="M784 126 L784 419" fill="none" stroke="#cbd5d9" stroke-width="1.4" />
+  <text x="784" y="110" text-anchor="middle" font-size="22" font-weight="500" fill="#546877">240</text>
+  <path d="M929 126 L929 419" fill="none" stroke="#cbd5d9" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <text x="929" y="110" text-anchor="middle" font-size="22" font-weight="500" fill="#546877">245</text>
+  <path d="M1074 126 L1074 419" fill="none" stroke="#cbd5d9" stroke-width="1.4" />
+  <text x="1074" y="110" text-anchor="middle" font-size="22" font-weight="500" fill="#546877">250</text>
+  <text x="40" y="110" text-anchor="start" font-size="20" font-weight="500" fill="#546877">t  /  ns</text>
+  <text x="39" y="159" text-anchor="start" font-size="21" font-weight="500" fill="#304858">clk</text>
+  <text x="39" y="208" text-anchor="start" font-size="21" font-weight="500" fill="#304858">instruction</text>
+  <text x="39" y="257" text-anchor="start" font-size="21" font-weight="500" fill="#304858">operand1</text>
+  <text x="39" y="306" text-anchor="start" font-size="21" font-weight="500" fill="#304858">operand2</text>
+  <text x="39" y="355" text-anchor="start" font-size="21" font-weight="500" fill="#304858">sum</text>
+  <text x="39" y="404" text-anchor="start" font-size="21" font-weight="700" fill="#057367">a0  (x10)</text>
+  <path d="M204 166 V166 H349 V138 H494 V166 H639 V138 H784 V166 H929 V138 H1074" fill="none" stroke="#172b39" stroke-width="3" />
+  <path d="M204 201 L204 184 H486 L494 201 L486 218 H204 Z" fill="#eaf2f7" stroke="#185878" stroke-width="1.8" />
+  <text x="349" y="208" text-anchor="middle" font-size="20" font-weight="500" fill="#172b39">ADDI x6, x6, 1</text>
+  <path d="M494 201 L502 184 H776 L784 201 L776 218 H502 Z" fill="#ffdfbc" stroke="#d86122" stroke-width="1.8" />
+  <text x="639" y="208" text-anchor="middle" font-size="20" font-weight="700" fill="#ae400b">ADD x10, x10, x6</text>
+  <path d="M784 201 L792 184 H1074 L1074 201 L1074 218 H792 Z" fill="#eaf2f7" stroke="#185878" stroke-width="1.8" />
+  <text x="929" y="208" text-anchor="middle" font-size="20" font-weight="500" fill="#172b39">ADDI x6, x6, 1</text>
+  <path d="M204 250 L204 233 H341 L349 250 L341 267 H204 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="276.5" y="257" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">9</text>
+  <path d="M349 250 L357 233 H486 L494 250 L486 267 H357 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="421.5" y="257" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">10</text>
+  <path d="M494 250 L502 233 H631 L639 250 L631 267 H502 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="566.5" y="257" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">45</text>
+  <path d="M639 250 L647 233 H776 L784 250 L776 267 H647 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="711.5" y="257" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">55</text>
+  <path d="M784 250 L792 233 H921 L929 250 L921 267 H792 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="856.5" y="257" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">10</text>
+  <path d="M929 250 L937 233 H1074 L1074 250 L1074 267 H937 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="1001.5" y="257" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">11</text>
+  <path d="M204 299 L204 282 H486 L494 299 L486 316 H204 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="349" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">0</text>
+  <path d="M494 299 L502 282 H776 L784 299 L776 316 H502 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="639" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">10</text>
+  <path d="M784 299 L792 282 H1074 L1074 299 L1074 316 H792 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="929" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">0</text>
+  <path d="M204 348 L204 331 H341 L349 348 L341 365 H204 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="276.5" y="355" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">10</text>
+  <path d="M349 348 L357 331 H486 L494 348 L486 365 H357 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="421.5" y="355" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">11</text>
+  <path d="M494 348 L502 331 H631 L639 348 L631 365 H502 Z" fill="#dbf4ec" stroke="#057367" stroke-width="1.8" />
+  <text x="566.5" y="355" text-anchor="middle" font-size="22" font-weight="700" fill="#057367">55</text>
+  <path d="M639 348 L647 331 H776 L784 348 L776 365 H647 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="711.5" y="355" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">65</text>
+  <path d="M784 348 L792 331 H921 L929 348 L921 365 H792 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="856.5" y="355" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">11</text>
+  <path d="M929 348 L937 331 H1074 L1074 348 L1074 365 H937 Z" fill="#ffffff" stroke="#708798" stroke-width="1.8" />
+  <text x="1001.5" y="355" text-anchor="middle" font-size="22" font-weight="500" fill="#172b39">12</text>
+  <path d="M204 397 L204 380 H631 L639 397 L631 414 H204 Z" fill="#dbf4ec" stroke="#057367" stroke-width="1.8" />
+  <text x="421.5" y="404" text-anchor="middle" font-size="22" font-weight="700" fill="#057367">45</text>
+  <path d="M639 397 L647 380 H1074 L1074 397 L1074 414 H647 Z" fill="#057367" stroke="#057367" stroke-width="1.8" />
+  <text x="856.5" y="404" text-anchor="middle" font-size="22" font-weight="700" fill="white">55</text>
+  <path d="M639 121 L639 181" fill="none" stroke="#ee6528" stroke-width="2.6" />
+  <path d="M639 221 L639 283" fill="none" stroke="#ee6528" stroke-width="2.6" stroke-dasharray="5 4"/>
+  <path d="M639 317 L639 420" fill="none" stroke="#ee6528" stroke-width="2.6" stroke-dasharray="5 4"/>
+  <circle cx="639" cy="138" r="5.5" fill="#ee6528" stroke="#fff" stroke-width="2"/>
+  <path d="M632 425 h14 l-7 -10Z" fill="#ee6528"/>
+  </g>
+</svg>

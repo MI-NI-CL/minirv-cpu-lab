@@ -131,7 +131,7 @@ module lab07_ps2_rx (
     output logic [7:0] code,
     output logic valid, frame_error
 );
-    // 双触发器同步外部信号。再延迟一拍检测 PS/2 时钟下降沿。
+    // 双触发器同步外部信号。再延迟一个系统时钟周期，检测 PS/2 时钟下降沿。
     logic [2:0] clk_sync;
     logic [1:0] data_sync;
     wire falling = clk_sync[2] && !clk_sync[1];
