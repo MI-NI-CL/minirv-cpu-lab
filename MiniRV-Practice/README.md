@@ -22,7 +22,7 @@ python tools/practice.py ram --sample
 
 ### 寄存器写回
 
-![235 ns 上升沿写回 55](sum.svg)
+![GTKWave 原始波形，235 ns 上升沿写回 55](sum.png)
 
 在左侧选择 `TOP`，依次选中 `clk`、`a0[31:0]` 并点击 **Append**。展开 `TOP → minirv_core`，以相同方式添加 `operand1`、`operand2` 和 `sum`。选中数据行，右键选择 **Data Format → Decimal**，在波形区放大 224 到 246 ns。
 

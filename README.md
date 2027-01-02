@@ -4,7 +4,7 @@
 
 [MiniRV 源码](rv32-npc-mario/rtl/minirv_core.sv) · [仿真环境](rv32-npc-mario/README.md) · [Logisim 电路](circuits/) · [NVBoard 实验](nvboard-labs/) · [GTKWave 波形](MiniRV-Practice/)
 
-![累加程序的最后一次 ADD。235 ns 上升沿，寄存器 x10 从 45 更新为 55](MiniRV-Practice/sum.svg)
+![GTKWave 累加波形，235 ns 上升沿将 a0 从 45 更新为 55](MiniRV-Practice/sum.png)
 
 [累加程序](rv32-npc-mario/tests/minirv.S)最后一次执行 `add x10, x10, x6` 时，两个操作数分别为 45 和 10。**235 ns 上升沿将 55 写入 x10。** 寄存器更新后，加法器短暂输出 65，x10 仍保持 55。[原始波形](MiniRV-Practice/samples/sum.vcd) · [GTKWave 观察步骤](MiniRV-Practice/#寄存器写回)
 
@@ -93,6 +93,11 @@ assign next_pc = jump ? {sum[31:1], 1'b0} : sequential_pc;
 
 ### NVBoard 实验
 
+| 实验六 · 移位寄存器与桶形移位器 | 实验七 · PS/2 键盘 |
+| --- | --- |
+| ![寄存器 Q 保持 81，算术右移四位输出 F8](nvboard-labs/evidence/lab06.png) | ![第一次按下 A 键，显示 01 61 1C](nvboard-labs/evidence/lab07.png) |
+| 输入 `0x81`，桶形移位器算术右移四位得到 `0xF8`，寄存器 Q 仍为 `0x81`。 | 首次按下 A 键，依次显示按键次数 `01`、小写 a 的 ASCII 码 `61` 和扫描码 `1C`。 |
+
 | 模块 | 关键测试 | RTL 测试向量 |
 | --- | --- | ---: |
 | [四选一选择器](nvboard-labs/rtl/lab01.sv) | 四路输入依次为 0、1、2、3，选择码从 10 切到 11，输出从 2 切到 3 | 1,024 |
@@ -108,6 +113,10 @@ assign next_pc = jump ? {sum[31:1], 1'b0} : sequential_pc;
 课程验收首先检查 `EBREAK` 退出原因，再核对 `a0`。其中 `wrong` 用例的预期返回值是 1，其余用例为 0。[外设用例](rv32-npc-mario/tests/io.c)向串口写出 26 字节，并读取计时器 6 次。
 
 字符游戏实验使用 MiniRV 执行 LiteNES，通过内存映射接口输出 128 列 × 60 行的字符画面。课程实验中，两次从复位开始运行，各输出 22 帧。原始串口记录相差 12 字节，差异全部来自计时文字。分离计时信息后，两次提取的画面内容逐字节一致，计入换行符后每份共 **170,280 字节**。
+
+![MiniRV 串口第 17 帧输出，128 列 × 60 行](rv32-npc-mario/evidence/uart-play/frame-17.png)
+
+第 17 帧首次显示标题。上图来自课程报告中的串口实验，每个字符都由 MiniRV 执行程序后通过串口输出。
 
 [本地运行与帧比对方法](rv32-npc-mario/#字符帧与串口记录) · [另一次 MiniRV 运行统计](rv32-npc-mario/evidence/uart-play/minirv-22.json) · [RV32IM 与解释器对照](rv32-npc-mario/evidence/uart-play/compare.json)
 
